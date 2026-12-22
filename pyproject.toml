@@ -1,0 +1,47 @@
+[project]
+name = "voz"
+version = "0.1.0"
+description = "Drop a PDF, hear the story: on-device multi-voice audiobooks, with speakers found by a local model, Ollama Cloud, or the Codex / Claude Code CLIs."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "S6 Labs LLC", email = "support@s6labs.com" }]
+requires-python = ">=3.12,<3.13"
+keywords = ["audiobook", "tts", "text-to-speech", "kokoro", "pdf", "ollama", "local-llm", "mlx"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: MacOS X",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: MacOS",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+# The pinned set the app is tested with lives in requirements.txt; install with
+# scripts/install.sh (mlx-audio is added with --no-deps there).
+
+[project.urls]
+Homepage = "https://github.com/s6labs/Voz"
+Issues = "https://github.com/s6labs/Voz/issues"
+Changelog = "https://github.com/s6labs/Voz/blob/main/CHANGELOG.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+extend-exclude = ["models", "node_modules", "tools/walk/report"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+  "E501",   # long lines are wrapped by hand where it helps reading
+  "B008",   # FastAPI's Body(...) defaults
+  "E731",   # small lambdas are clearer inline
+  "E741",   # `l` for a line of text is used throughout the PDF code
+  "B905",   # zip() over lists of the same length by construction
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["reader", "server", "app"]

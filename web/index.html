@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voz</title>
+<link rel="icon" href="/web/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+<header class="top" id="top" hidden>
+  <button class="brand" id="go-library" title="Library">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7.5c4-1.6 7.7-1.2 11 1.2 3.3-2.4 7-2.8 11-1.2v17c-4-1.6-7.7-1.2-11 1.2-3.3-2.4-7-2.8-11-1.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 8.7v17" stroke="currentColor" stroke-width="2"/></svg>
+    <span>Voz</span>
+  </button>
+  <div class="top-title" id="top-title"></div>
+  <div class="top-actions">
+    <button class="ghost" id="open-how">How it works</button>
+    <button class="ghost" id="open-settings">Settings</button>
+  </div>
+</header>
+
+<!-- Splash: shown each time the app opens -->
+<main id="splash" class="view" aria-labelledby="splash-title">
+  <div class="splash-inner">
+    <div class="splash-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><path d="M10 15c8-3.2 15.4-2.4 22 2.4 6.6-4.8 14-5.6 22-2.4v34c-8-3.2-15.4-2.4-22 2.4-6.6-4.8-14-5.6-22-2.4z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 17.4v34" stroke="currentColor" stroke-width="3.2"/><path class="wave w1" d="M58.5 26a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="wave w2" d="M5.5 26a9 9 0 0 0 0 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+    <h1 id="splash-title">Voz</h1>
+    <p class="splash-lead">Drop in a PDF and hear the story read aloud, with a narrator and a different voice for every character.</p>
+
+    <ul class="splash-points">
+      <li>
+        <strong>Any book, up to 500 pages and more</strong>
+        <span>Chapters are found for you. Page numbers and running headers are left out.</span>
+      </li>
+      <li>
+        <strong>A voice for every character</strong>
+        <span>28 natural voices, female and male. Change anyone's voice in one click.</span>
+      </li>
+      <li>
+        <strong>Made on this Mac</strong>
+        <span>Voices are made here, not online. Listening starts within seconds, and you can save an audiobook.</span>
+      </li>
+    </ul>
+
+    <div class="splash-actions">
+      <button class="primary big" id="launch-app" autofocus>Launch app</button>
+      <button class="ghost big" id="splash-how" aria-haspopup="dialog">How it works</button>
+    </div>
+    <p class="splash-foot" id="splash-foot">You can also drop a PDF on this screen to start straight away.</p>
+  </div>
+</main>
+
+<!-- Library -->
+<main id="library" class="view" hidden>
+  <label class="drop" id="drop-zone">
+    <input type="file" id="file-input" accept="application/pdf,.pdf" hidden>
+    <div class="drop-icon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h14l10 10v26H14z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 6v10h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M26 22v13m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="drop-title">Drop a PDF here</div>
+    <div class="drop-sub">or click to choose one. Stories up to 500 pages and more. Each character gets a voice.</div>
+  </label>
+  <section id="imports"></section>
+  <h2 class="shelf-title" id="shelf-title" hidden>Your books</h2>
+  <section class="shelf" id="shelf"></section>
+</main>
+
+<!-- Reader -->
+<main id="reader" class="view" hidden>
+  <nav class="chapters" id="chapters"></nav>
+  <article class="page" id="page" tabindex="0" aria-label="The book's text"></article>
+  <aside class="cast" id="cast">
+    <h3>Voices</h3>
+    <div class="cast-row narrator">
+      <div class="who"><span class="dot" style="background:var(--ink-2)"></span><strong>Narrator</strong></div>
+      <div class="pick"><select id="narrator-voice" aria-label="Narrator: voice"></select><button class="play-sample" data-voice-from="narrator-voice" title="Hear this voice" aria-label="Hear the narrator's voice">▶</button></div>
+    </div>
+    <div class="ai-box" id="ai-box"></div>
+    <h4 id="chars-title">Characters</h4>
+    <div id="cast-list"></div>
+  </aside>
+</main>
+
+<footer class="player" id="player" hidden>
+  <div class="transport">
+    <button class="icon" id="prev-chapter" title="Previous chapter">⏮</button>
+    <button class="icon" id="back" title="Back one passage">↺</button>
+    <button class="play" id="play" title="Play / pause (space)"><span id="play-icon">▶</span></button>
+    <button class="icon" id="fwd" title="Forward one passage">↻</button>
+    <button class="icon" id="next-chapter" title="Next chapter">⏭</button>
+  </div>
+  <div class="where">
+    <div class="where-title" id="where-title"></div>
+    <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+    <div class="where-sub" id="where-sub"></div>
+  </div>
+  <div class="player-side">
+    <label class="speed">Speed
+      <select id="speed">
+        <option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option>
+        <option value="1.1">1.1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option>
+      </select>
+    </label>
+    <button class="ghost" id="export-btn">Export</button>
+  </div>
+  <audio id="audio-a" preload="auto"></audio>
+  <audio id="audio-b" preload="auto"></audio>
+</footer>
+
+<div class="overlay" id="drag-overlay" hidden><div>Drop your PDF to start reading</div></div>
+
+<dialog id="how" aria-labelledby="how-title">
+  <form method="dialog">
+    <div class="how-head">
+      <h3 id="how-title">How Voz works</h3>
+      <button value="close" class="icon how-x" aria-label="Close">✕</button>
+    </div>
+    <div class="how-body" tabindex="0" role="region" aria-label="How it works">
+      <p class="muted">Voz turns a PDF into a spoken story. It finds the chapters and the dialogue, works out who says each line, and gives the narrator and every character their own voice.</p>
+
+      <ol class="how-steps">
+        <li><span class="n">1</span><div><strong>Add a book</strong><span>Drop a PDF on the window or on the Voz icon on your Desktop, or click the drop area to choose one.</span></div></li>
+        <li><span class="n">2</span><div><strong>Press play</strong><span>The first words play within a few seconds. The text follows along, with the line being read highlighted.</span></div></li>
+        <li><span class="n">3</span><div><strong>Make it yours</strong><span>Pick the narrator's voice and change any character's voice or speed. Save the book as an audiobook when you like.</span></div></li>
+      </ol>
+
+      <h4>Everything it does</h4>
+      <div class="how-grid">
+        <section>
+          <h5>Bringing in a book</h5>
+          <ul>
+            <li>Drop a PDF on the window or the Desktop icon, or choose one from disk.</li>
+            <li>A progress bar shows each page being read in. A 500-page book takes about a second.</li>
+            <li>Dropping the same PDF again opens the book you already have, at your place.</li>
+            <li>Files that aren't PDFs, and scans without text, are turned away with a reason.</li>
+          </ul>
+        </section>
+        <section>
+          <h5>Tidying the PDF into a story</h5>
+          <ul>
+            <li>Page numbers and repeated headers and footers are left out.</li>
+            <li>Lines are joined back into paragraphs, and words split by a hyphen at the end of a line are rejoined.</li>
+            <li>Chapters come from the PDF's bookmarks or its chapter headings.</li>
+          </ul>
+        </section>
+        <section>
+          <h5>Working out who is speaking</h5>
+          <ul>
+            <li>Built-in rules read clues like "said Anna" and work with no internet.</li>
+            <li>With an AI engine chosen in Settings, AI reads each chapter and names the speaker of every line, in the background. It can be a model on this computer (Ollama, LM Studio, llama.cpp), Ollama Cloud, or the Codex or Claude Code command-line tools.</li>
+            <li>Each character gets a different voice of their gender, and nobody shares the narrator's.</li>
+            <li>A voice you pick yourself is never changed by the AI.</li>
+          </ul>
+        </section>
+        <section>
+          <h5>The Voices panel</h5>
+          <ul>
+            <li>28 voices for the narrator, American and British, each with a short description.</li>
+            <li>For each character, set the voice and gender and see how many lines they have.</li>
+            <li>▶ plays a sample of any voice.</li>
+            <li>Each character's lines are tinted in their own colour. Point at a line to see who says it.</li>
+          </ul>
+        </section>
+        <section>
+          <h5>Listening</h5>
+          <ul>
+            <li>Jump to any chapter, or click any sentence to listen from there. Audio starts in seconds.</li>
+            <li>Playback runs on without gaps, and the page scrolls with the voice.</li>
+            <li>Change the speed from 0.75× to 1.5×.</li>
+            <li>Your place and speed are saved, so you pick up where you left off.</li>
+          </ul>
+        </section>
+        <section>
+          <h5>Your library</h5>
+          <ul>
+            <li>Every book shows how much you've read and how much disk space its audio uses.</li>
+            <li><em>Delete audio</em> frees that space but keeps your place and voices.</li>
+            <li><em>Remove</em> takes a book out of the library. Your PDF itself is never touched.</li>
+          </ul>
+        </section>
+        <section>
+          <h5>Audiobooks</h5>
+          <ul>
+            <li><em>Export</em> saves one chapter or the whole book as an .m4b audiobook with chapter marks, on your Desktop.</li>
+            <li>It plays in Apple Books, Music and most audiobook players.</li>
+            <li>You can stop a long export. What's already made is kept, so the next export carries on from there.</li>
+          </ul>
+        </section>
+        <section>
+          <h5>Privacy</h5>
+          <ul>
+            <li>Voices are made on this Mac, and your books and audio stay on it.</li>
+            <li>With a local model, everything stays on this computer. Only with a cloud engine (Ollama Cloud, Codex or Claude Code) is a chapter's text sent to that provider, under your own account.</li>
+            <li>Keys are stored only on this computer.</li>
+            <li>Websites in your browser can't reach the reader.</li>
+          </ul>
+        </section>
+      </div>
+
+      <h4>Keyboard</h4>
+      <div class="how-keys">
+        <span><kbd>Space</kbd> Play or pause</span>
+        <span><kbd>←</kbd> Back one passage</span>
+        <span><kbd>→</kbd> Forward one passage</span>
+        <span><kbd>Esc</kbd> Close a window like this one</span>
+      </div>
+
+      <h4>Good to know</h4>
+      <ul class="how-notes">
+        <li>Scanned PDFs (pictures of pages) can't be read. There is no text recognition.</li>
+        <li>Voz is tuned for English.</li>
+        <li>Clicking a sentence starts the passage it is in, which is two to four sentences.</li>
+        <li>A whole-book export makes all the audio first, which can take a few hours in the background. You can keep listening meanwhile.</li>
+      </ul>
+    </div>
+    <div class="row how-foot">
+      <span class="grow"></span>
+      <button value="close" class="ghost">Close</button>
+      <button value="launch" class="primary" id="how-launch">Launch app</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h3>Settings</h3>
+    <p class="muted">Voices are always made on this computer. An <strong>AI engine</strong> reads each chapter and names who speaks every line. With no engine, built-in rules guess from the text ("said Anna").</p>
+    <label>AI engine
+      <select id="engine-select"></select>
+    </label>
+    <p class="small engine-where" id="engine-where"></p>
+    <div class="engine-fields" id="engine-fields">
+      <div class="row detect-row" data-f="detect">
+        <button type="button" class="ghost" id="detect-ai">Find on this computer</button>
+        <span class="small muted" id="detect-result"></span>
+      </div>
+      <label data-f="base_url">Server address
+        <input type="text" id="f-base_url" spellcheck="false" autocomplete="off">
+      </label>
+      <label data-f="model">Model
+        <input type="text" id="f-model" list="model-list" spellcheck="false" autocomplete="off">
+        <datalist id="model-list"></datalist>
+      </label>
+      <label data-f="key">API key
+        <input type="password" id="f-key" placeholder="Paste a key (blank keeps the saved one)" autocomplete="off">
+      </label>
+      <div class="muted small key-line" data-f="key"><span id="key-state"></span> <button type="button" class="link" id="remove-key" hidden>Remove key</button></div>
+      <label data-f="path">Program
+        <input type="text" id="f-path" spellcheck="false" autocomplete="off">
+      </label>
+      <label data-f="num_ctx">Context size (tokens)
+        <input type="text" inputmode="numeric" id="f-num_ctx" autocomplete="off">
+      </label>
+    </div>
+    <label class="check"><input type="checkbox" id="auto-ai"> Find characters with AI automatically as I read</label>
+    <div class="row">
+      <button type="button" class="ghost" id="test-key">Test</button>
+      <span class="small" id="test-result"></span>
+      <span class="grow"></span>
+      <button value="cancel" class="ghost">Close</button>
+      <button type="button" class="primary" id="save-settings">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="export-dialog">
+  <form method="dialog">
+    <h3>Export audiobook</h3>
+    <p class="muted" id="export-text"></p>
+    <div class="row">
+      <button type="button" class="ghost" id="export-chapter">This chapter</button>
+      <button type="button" class="primary" id="export-book">Whole book</button>
+      <span class="grow"></span>
+      <button value="cancel" class="ghost">Close</button>
+    </div>
+    <div id="export-state" class="small"></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" hidden></div>
+<script src="/web/app.js"></script>
+</body>
+</html>

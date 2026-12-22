@@ -1,0 +1,39 @@
+Voz
+Copyright 2026 S6 Labs LLC
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+-------------------------------------------------------------------------------
+Third-party components
+-------------------------------------------------------------------------------
+
+None of the components below is included in this repository. Python packages
+are installed by pip from PyPI, and the voice model files are downloaded by
+scripts/fetch_models.sh, each under its own licence.
+
+Voice model
+  Kokoro-82M (hexgrad)                       Apache-2.0
+    ONNX files: github.com/thewh1teagle/kokoro-onnx releases (model-files-v1.0)
+    MLX weights: huggingface.co/mlx-community/Kokoro-82M-bf16
+
+Speech and audio
+  kokoro-onnx                                MIT
+  mlx, mlx-audio                             MIT
+  onnxruntime                                MIT
+  phonemizer                                 GPL-3.0-or-later
+  espeak-ng (through espeakng-loader)        GPL-3.0-or-later
+  ffmpeg (installed by the user)             LGPL-2.1-or-later / GPL
+
+Application
+  pypdfium2 / PDFium                         Apache-2.0 / BSD-3-Clause
+  pywebview                                  BSD-3-Clause
+  FastAPI                                    MIT
+  Starlette, Uvicorn, HTTPX                  BSD-3-Clause
+  python-multipart, huggingface_hub          Apache-2.0
+  NumPy                                      BSD-3-Clause
+
+A note on the GPL components: Voz reaches phonemizer and espeak-ng only through
+kokoro-onnx, at run time, as separately installed packages. Voz's own source
+code stays under Apache-2.0. If you distribute a bundle that includes the
+phonemizer or espeak-ng packages (a frozen app, for example), that bundle must
+meet the terms of the GPL.

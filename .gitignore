@@ -1,0 +1,10 @@
+.venv/
+models/
+__pycache__/
+*.pyc
+.pytest_cache/
+web/icon.png
+.DS_Store
+node_modules/
+tools/walk/report/
+.ruff_cache/

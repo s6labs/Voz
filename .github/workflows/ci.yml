@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint and test (macOS, Apple Silicon)
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install ffmpeg
+        run: brew install ffmpeg
+
+      - name: Install Python dependencies
+        run: |
+          uv venv -p 3.12 .venv
+          uv pip install -p .venv/bin/python -r requirements-dev.txt
+          uv pip install -p .venv/bin/python --no-deps mlx-audio==0.6.13
+
+      - name: Lint
+        run: .venv/bin/ruff check .
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check web/app.js
+          for f in tools/walk/*.mjs; do node --check "$f"; done
+
+      - name: Test
+        # The voice-model test skips itself: the 450 MB models are not fetched in CI.
+        env:
+          VOZ_NO_WARMUP: "1"
+        run: .venv/bin/python -m pytest -q

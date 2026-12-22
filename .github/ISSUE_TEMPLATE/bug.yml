@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in Voz does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report. For a security problem, please follow SECURITY.md instead of opening an issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Drop a PDF of …
+        2. Press ▶ …
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: AI engine in Settings
+      options:
+        - Off (built-in rules only)
+        - Ollama on this computer
+        - OpenAI-compatible server (LM Studio, llama.cpp, vLLM…)
+        - Ollama Cloud
+        - Codex CLI
+        - Claude Code CLI
+        - Not related to AI casting
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Voz version (`.venv/bin/python app.py --version`), macOS version, and the Mac's chip.
+      placeholder: Voz 0.1.0, macOS 15.3, M2
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The end of ~/Library/Logs/Voz.log, if it shows an error. Remove anything private first.
+      render: text
