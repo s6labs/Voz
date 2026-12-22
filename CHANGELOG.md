@@ -2,6 +2,13 @@
 
 All notable changes to Voz are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Voz uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Tests run on their own library folder, never the real one (`tests/conftest.py`).
+- Dependencies: actions/checkout 7, astral-sh/setup-uv 7, playwright-core 1.66.1 (browser walkthrough only).
+
 ## [0.1.0] - 2026-12-22
 
 The first public release.
@@ -28,4 +35,5 @@ The first public release.
 
 - The app was called Story Reader during development. Its library in `~/Library/Application Support/Story Reader/` is moved to `…/Voz/` on first run. `STORY_READER_*` environment variables are still read.
 
+[Unreleased]: https://github.com/s6labs/Voz/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/s6labs/Voz/releases/tag/v0.1.0
