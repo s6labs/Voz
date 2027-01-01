@@ -2,7 +2,7 @@
 # --no-deps (see scripts/install.sh): only its Kokoro model code is used.
 kokoro-onnx==0.6.1
 onnxruntime==1.32.0
-pypdfium2==5.16.0
+pypdfium2==5.16.1
 pywebview==6.2.1
 fastapi==0.168.4
 uvicorn[standard]==0.58.0
